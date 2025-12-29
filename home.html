@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-center">Real-Time Weather for Indian Cities</h1>
+<form method="POST" action="/search" class="mb-4">
+    <div class="input-group">
+        <input type="text" name="city" class="form-control" placeholder="Enter city (e.g., Mumbai)" required>
+        <button class="btn btn-primary" type="submit">Search</button>
+    </div>
+</form>
+<form method="POST" action="/set_default" class="mb-4">
+    <div class="input-group">
+        <input type="text" name="default_city" class="form-control" placeholder="Set default city" value="{{ default_city }}">
+        <button class="btn btn-secondary" type="submit">Set Default</button>
+    </div>
+</form>
+{% if weather %}
+<div class="card">
+    <div class="card-body text-center">
+        <h2>{{ weather.city }}</h2>
+        <img src="http://openweathermap.org/img/wn/{{ weather.icon }}@2x.png" alt="Weather icon">
+        <p><strong>Temperature:</strong> {{ weather.temp }}°C</p>
+        <p><strong>Description:</strong> {{ weather.description }}</p>
+        <p><strong>Humidity:</strong> {{ weather.humidity }}%</p>
+        <p><strong>Wind Speed:</strong> {{ weather.wind_speed }} m/s</p>
+        <a href="/forecast?city={{ weather.city }}" class="btn btn-info">View Forecast</a>
+    </div>
+</div>
+<marquee>Contact us for more info!:rakshakmk09@gmail.com</marquee>
+{% endif %}
+{% endblock %}

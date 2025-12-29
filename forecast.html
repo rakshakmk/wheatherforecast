@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>5-Day Weather Forecast for {{ city }}</h1>
+{% if forecast %}
+<div class="row">
+    {% for day in forecast %}
+    <div class="col-md-2">
+        <div class="card text-center">
+            <div class="card-body">
+                <p>{{ day.date }}</p>
+                <img src="http://openweathermap.org/img/wn/{{ day.icon }}.png" alt="Icon">
+                <p>{{ day.temp }}°C</p>
+                <p>{{ day.description }}</p>
+            </div>
+        </div>
+    </div>
+    <marquee>Contact us for more info!:rakshakmk09@gmail.com</marquee>
+    {% endfor %}
+</div>
+{% else %}
+<p>No forecast data available.</p>
+{% endif %}
+{% endblock %}

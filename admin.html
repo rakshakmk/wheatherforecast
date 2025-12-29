@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Admin Dashboard</h1>
+<p>Welcome, {{ current_user.id }}! Manage users and monitor activity here.</p>
+
+<!-- Active Users Section -->
+<div class="card mb-4">
+    <div class="card-header bg-success text-white">
+        <h5>Active Users</h5>
+    </div>
+    <div class="card-body">
+        <p><strong>Total Active Users:</strong> {{ stats.active_users_count }}</p>
+        {% if stats.active_users %}
+        <ul>
+            {% for user in stats.active_users %}
+            <li>{{ user }}</li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>No users currently logged in.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Logout History Section -->
+<div class="card mb-4">
+    <div class="card-header bg-warning text-white">
+        <h5>Recent Logout History</h5>
+    </div>
+    <div class="card-body">
+        {% if stats.logout_history %}
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Logout Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for entry in stats.logout_history %}
+                <tr>
+                    <td>{{ entry.username }}</td>
+                    <td>{{ entry.timestamp }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No recent logouts.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- All Users and Removal Section -->
+<div class="card">
+    <div class="card-header bg-info text-white">
+        <h5>All Registered Users ({{ stats.total_users }})</h5>
+    </div>
+    <div class="card-body">
+        {% if stats.all_users %}
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for username, details in stats.all_users.items() %}
+                <tr>
+                    <td>{{ username }}</td>
+                    <td>{{ details.email }}</td>
+                    <td>
+                        {% if username != 'admin' %}
+                        <form method="POST" action="{{ url_for('remove_user', username=username) }}" style="display:inline;">
+                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to remove {{ username }}?')">Remove</button>
+                        </form>
+                        {% else %}
+                        <span class="text-muted">Cannot remove admin</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No users registered.</p>
+        {% endif %}
+    </div>
+</div>
+<marquee>Contact us for more info!:rakshakmk09@gmail.com</marquee>
+{% endblock %}
